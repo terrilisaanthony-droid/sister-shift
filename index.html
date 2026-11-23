@@ -499,8 +499,8 @@ function renderMenu() {
       `data-start="${today()}" data-end="${addDay(today(),13)}"`);
   }
 
-  // Terri-Lisa can always start a new shift (she's the organizer)
-  if(s === "Terri-Lisa")
+  // Terri-Lisa can start a new shift even while one is active (she's the organizer)
+  if(s === "Terri-Lisa" && cur)
     cards += mc("🚀","Start New Shift","Begin the next two-week shift","setup",
       `data-start="${today()}" data-end="${addDay(today(),13)}"`);
 
@@ -890,7 +890,7 @@ function renderResults() {
   let html = `<div class="screen" style="background:${c.l}">
     <div class="top-bar"><button class="back-btn-dark" data-screen="track">← Back</button></div>
     <div style="padding:0 20px 56px">
-      <div class="results-title" style="color:${c.t}">${t>shift.end_date?"Shift Complete 🎉":"My Progress"}</div>
+      <div class="results-title" style="color:${c.t}">${t>shift.end_date?"Shift Complete 🎉":`${s.split("-")[0]}'s Progress`}</div>
       <div class="results-sub">${fmtSh(shift.start_date)} — ${fmtSh(shift.end_date)}</div>
       <div class="score-card" style="background:${ovExceeded?"linear-gradient(135deg,#C89B3C,#F0C830)":c.p}">
         <div class="score-pct">${ovExceeded?"⭐ ":""}${ov.pct}%</div>
