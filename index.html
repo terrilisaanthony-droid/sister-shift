@@ -355,9 +355,14 @@ function render() {
   const app = document.getElementById("app");
   if(!app) return;
   const map = {home:renderHome, menu:renderMenu, track:renderTrack, results:renderResults, standings:renderStandings, history:renderHistory};
+  // Redrawing the screen you're already on (a check-in tap, the 30-second
+  // sync) keeps your scroll spot. Only a move to a different screen starts at the top.
+  const sameScreen = APP._lastRenderedScreen === APP.screen;
+  const keepY = window.pageYOffset || document.documentElement.scrollTop || 0;
   app.innerHTML = (map[APP.screen]||renderHome)();
   wire();
-  window.scrollTo(0,0);
+  APP._lastRenderedScreen = APP.screen;
+  window.scrollTo(0, sameScreen ? keepY : 0);
 }
 
 // ── HOME ──────────────────────────────────────────────────────────────────────
